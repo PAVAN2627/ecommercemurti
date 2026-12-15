@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+  body {
+    @apply overflow-x-hidden bg-cream-50 text-brown-800 font-body antialiased;
+  }
+  ::selection {
+    @apply bg-gold-400/40 text-brown-900;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brown-700 px-5 py-2.5 text-sm font-semibold text-cream-50 transition-all duration-200 hover:bg-brown-800 hover:shadow-cardHover active:scale-[0.98];
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-gold-500 px-5 py-2.5 text-sm font-semibold text-brown-900 transition-all duration-200 hover:bg-gold-400 hover:shadow-cardHover active:scale-[0.98];
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-brown-700/30 bg-transparent px-5 py-2.5 text-sm font-semibold text-brown-700 transition-all duration-200 hover:border-brown-700 hover:bg-brown-700/5 active:scale-[0.98];
+  }
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#1FA855] px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#178a45] hover:shadow-cardHover active:scale-[0.98];
+  }
+  .section-title {
+    @apply font-display text-2xl font-bold text-brown-900 sm:text-3xl;
+  }
+  .input-field {
+    @apply w-full rounded-lg border border-brown-700/20 bg-white px-3.5 py-2.5 text-sm text-brown-800 placeholder-brown-800/40 outline-none transition-colors focus:border-gold-500 focus:ring-2 focus:ring-gold-400/30;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.5s ease-out both;
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 4s ease-in-out infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
